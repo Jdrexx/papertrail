@@ -6,7 +6,6 @@ from dataclasses import dataclass
 
 from pydantic import BaseModel, Field
 
-
 # ── API request models ─────────────────────────────────────────────────────
 
 
@@ -48,6 +47,19 @@ class ExtractedRow(BaseModel):
 class ProcessResponse(BaseModel):
     row_count: int
     rows: list[ExtractedRow]
+    receipt_id: int
+
+
+class ReceiptSummary(BaseModel):
+    id: int
+    source: str
+    row_count: int
+
+
+class ReceiptRowEdit(BaseModel):
+    date: str = Field(max_length=32)
+    description: str = Field(min_length=1, max_length=10_000)
+    amount: str = Field(max_length=64, pattern=r"^-?[0-9]+(?:\.[0-9]{1,2})?$")
 
 
 class UploadResponse(BaseModel):

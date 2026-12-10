@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from collections.abc import Iterator
+from contextlib import closing, contextmanager, nullcontext
 from pathlib import Path
 from typing import Any
 
@@ -22,20 +24,26 @@ class Database:
     # ── connection ──────────────────────────────────────────────────────────
 
     def connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.db_path))
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA journal_mode=WAL")
-        conn.execute("PRAGMA foreign_keys=ON")
-        # WAL lets readers proceed during writes, but without a busy timeout a
-        # concurrent write surfaces "database is locked" immediately instead of
-        # waiting its turn. 5s matches the local single-user workload.
-        conn.execute("PRAGMA busy_timeout=5000")
+        conn = sqlite3.connect(str(self.db_path), timeout=5)
+        try:
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA foreign_keys=ON")
+        except sqlite3.Error:
+            conn.close()
+            raise
         return conn
+
+    @contextmanager
+    def transaction(self) -> Iterator[sqlite3.Connection]:
+        """Commit or roll back the transaction, then close the connection."""
+        with closing(self.connect()) as conn, conn:
+            yield conn
 
     # ── schema ──────────────────────────────────────────────────────────────
 
     def init_schema(self) -> None:
-        with self.connect() as conn:
+        with self.transaction() as conn:
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS documents (
                     id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -80,10 +88,12 @@ class Database:
         storage_path: str | None = None,
         parent_id: int | None = None,
         page_number: int | None = None,
+        connection: sqlite3.Connection | None = None,
     ) -> int:
         if isinstance(payload, dict):
             payload = json.dumps(payload)
-        with self.connect() as conn:
+        scope = self.transaction() if connection is None else nullcontext(connection)
+        with scope as conn:
             cur = conn.execute(
                 """INSERT INTO documents(domain, title, source, storage_path, payload,
                                          text_content, page_number, parent_id)
@@ -107,14 +117,14 @@ class Database:
         return doc_id
 
     def get_document(self, doc_id: int) -> dict[str, Any] | None:
-        with self.connect() as conn:
+        with self.transaction() as conn:
             row = conn.execute(
                 "SELECT * FROM documents WHERE id = ?", (doc_id,)
             ).fetchone()
         return dict(row) if row else None
 
     def list_documents(self, domain: str | None = None) -> list[dict[str, Any]]:
-        with self.connect() as conn:
+        with self.transaction() as conn:
             if domain:
                 rows = conn.execute(
                     """SELECT d.*, (SELECT COUNT(*) FROM documents c
@@ -134,20 +144,16 @@ class Database:
         return [dict(r) for r in rows]
 
     def count_by_domain(self) -> dict[str, int]:
-        with self.connect() as conn:
+        with self.transaction() as conn:
             rows = conn.execute(
                 "SELECT domain, COUNT(*) AS cnt FROM documents GROUP BY domain"
             ).fetchall()
         return {str(r["domain"]): int(r["cnt"]) for r in rows}
 
     def total_count(self) -> int:
-        with self.connect() as conn:
+        with self.transaction() as conn:
             row = conn.execute("SELECT COUNT(*) AS cnt FROM documents").fetchone()
         return int(row["cnt"]) if row else 0
 
     def close_all(self) -> None:
-        """Close any cached connections. Called on app shutdown."""
-        # SQLite connections are created per-call via connect(),
-        # so there's nothing persistent to close. This hook exists
-        # for cleanup lifecycle compatibility.
-        pass
+        """Retain the shutdown hook for callers using per-operation connections."""
