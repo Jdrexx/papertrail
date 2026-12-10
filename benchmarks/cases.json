@@ -1,0 +1,137 @@
+{
+  "documents": [
+    {
+      "name": "alder-library.pdf",
+      "pages": [
+        "Alder Library Renovation\nStructural beam schedule\nReplace two steel lintels on the east wall.",
+        "Electrical details\nLighting circuit panel M2 powers the reading room. Provide dimmable fixtures."
+      ]
+    },
+    {
+      "name": "cedar-pump.pdf",
+      "pages": [
+        "Cedar Pump Station\nMaximum inlet pressure is 45 psi during normal operation.",
+        "Emergency procedure\nThe shutoff valve is beside the service entrance. Record alarms in the station log."
+      ]
+    },
+    {
+      "name": "willow-facility.pdf",
+      "pages": [
+        "Willow Facility\nThe emergency generator runs a fifteen-minute exercise each Tuesday.",
+        "HVAC maintenance\nReplace the lobby air filter in June and December."
+      ]
+    },
+    {
+      "name": "north-wing.png",
+      "image_text": "NORTH WING\nSprinkler test due in March"
+    },
+    {
+      "name": "stockroom.png",
+      "image_text": "STOCKROOM\nCycle counting every Friday"
+    }
+  ],
+  "queries": [
+    { "query": "steel lintels", "source": "alder-library.pdf", "page": 1 },
+    { "query": "dimmable fixtures", "source": "alder-library.pdf", "page": 2 },
+    { "query": "inlet pressure", "source": "cedar-pump.pdf", "page": 1 },
+    { "query": "shutoff valve", "source": "cedar-pump.pdf", "page": 2 },
+    {
+      "query": "emergency generator",
+      "source": "willow-facility.pdf",
+      "page": 1
+    },
+    { "query": "air filter", "source": "willow-facility.pdf", "page": 2 },
+    {
+      "query": "motor backup power",
+      "source": "willow-facility.pdf",
+      "page": 1
+    },
+    { "query": "sprinkler test", "source": "north-wing.png", "page": 1 },
+    { "query": "cycle counting", "source": "stockroom.png", "page": 1 },
+    {
+      "query": "fire suppression inspection",
+      "source": "north-wing.png",
+      "page": 1
+    }
+  ],
+  "receipts": [
+    {
+      "source": "office-copy.txt",
+      "text": "03/14 Copy paper $36.25\n03/14 Ink cartridge $1,299.50",
+      "rows": [
+        {
+          "raw": "03/14 Copy paper $36.25",
+          "date": "03/14",
+          "description": "Copy paper",
+          "amount": "36.25"
+        },
+        {
+          "raw": "03/14 Ink cartridge $1,299.50",
+          "date": "03/14",
+          "description": "Ink cartridge",
+          "amount": "1299.50"
+        }
+      ]
+    },
+    {
+      "source": "noisy-counter.txt",
+      "text": "THANK YOU FOR VISITING\n4/3    Coffee beans    $18.99\nTOTAL $18.99\nPaid cash",
+      "rows": [
+        {
+          "raw": "4/3    Coffee beans    $18.99",
+          "date": "4/3",
+          "description": "Coffee beans",
+          "amount": "18.99"
+        }
+      ]
+    },
+    {
+      "source": "vendor-credits.txt",
+      "text": "04/24 Shipping refund -$12\n04/24 Returned tubing ($19.40)",
+      "rows": [
+        {
+          "raw": "04/24 Shipping refund -$12",
+          "date": "04/24",
+          "description": "Shipping refund",
+          "amount": "-12.00"
+        },
+        {
+          "raw": "04/24 Returned tubing ($19.40)",
+          "date": "04/24",
+          "description": "Returned tubing",
+          "amount": "-19.40"
+        }
+      ]
+    },
+    {
+      "source": "ocr-text.txt",
+      "text": "4/2O Calendar $12.00\n4/22  2x Storage Box $17.48\nCard ending 4821",
+      "rows": [
+        {
+          "raw": "4/2O Calendar $12.00",
+          "date": "4/20",
+          "description": "Calendar",
+          "amount": "12.00"
+        },
+        {
+          "raw": "4/22  2x Storage Box $17.48",
+          "date": "4/22",
+          "description": "2x Storage Box",
+          "amount": "17.48"
+        }
+      ]
+    },
+    {
+      "source": "decimal-comma.txt",
+      "text": "03/06 Paper EUR 12,95",
+      "rows": [
+        {
+          "raw": "03/06 Paper EUR 12,95",
+          "date": "03/06",
+          "description": "Paper",
+          "amount": "12.95"
+        }
+      ]
+    }
+  ]
+}

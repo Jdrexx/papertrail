@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PaperTrail · Document inbox</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/assets/inbox.css" />
+    <script type="module" src="/assets/inbox.js"></script>
+  </head>
+  <body>
+    <header class="application-bar">
+      <a class="brand" href="/"
+        ><span class="brand-mark" aria-hidden="true"></span>PaperTrail</a
+      >
+      <div class="application-links">
+        <span class="local-status">Stored on this device</span
+        ><a href="/docs">API docs</a>
+      </div>
+    </header>
+    <main>
+      <div class="page-heading">
+        <h1>Document inbox</h1>
+        <p>
+          Find the original page, verify the details, and export the rows you
+          need.
+        </p>
+      </div>
+      <div class="workspace">
+        <aside aria-label="Ingestion and saved files" class="library">
+          <section
+            id="drop-zone"
+            class="drop-zone"
+            aria-labelledby="upload-title"
+          >
+            <div class="upload-icon" aria-hidden="true">↑</div>
+            <h2 id="upload-title">Add files</h2>
+            <p>Drop PDFs, images, or UTF-8 receipt text here.</p>
+            <label class="button primary file-picker"
+              >Choose files<input
+                type="file"
+                id="file-input"
+                multiple
+                accept=".pdf,.png,.jpg,.jpeg,.tif,.tiff,.txt"
+            /></label>
+            <p class="quiet" id="upload-status" role="status"></p>
+          </section>
+          <details class="paste-section">
+            <summary>Paste receipt text</summary>
+            <form id="paste-form">
+              <label for="receipt-name">Receipt name</label>
+              <input
+                id="receipt-name"
+                maxlength="500"
+                placeholder="Manual receipt"
+              />
+              <label for="receipt-text">Receipt text</label>
+              <textarea
+                id="receipt-text"
+                required
+                maxlength="200000"
+                rows="5"
+                placeholder="1/15 Coffee $4.00"
+              ></textarea>
+              <button class="button primary">Extract rows</button>
+            </form>
+          </details>
+          <section class="library-section" aria-labelledby="documents-title">
+            <h2 id="documents-title">Documents</h2>
+            <ul id="documents" class="file-list"></ul>
+          </section>
+          <section class="library-section" aria-labelledby="receipts-title">
+            <div class="section-title">
+              <h2 id="receipts-title">Receipts</h2>
+              <a href="/api/v1/export.csv">Export all</a>
+            </div>
+            <ul id="receipts" class="file-list"></ul>
+          </section>
+        </aside>
+        <div class="reading-room">
+          <form class="search-form" id="search-form" action="/">
+            <label for="search">Search your files</label>
+            <div class="search-controls">
+              <input
+                id="search"
+                name="q"
+                type="search"
+                placeholder="Try beam schedule or shipping"
+              /><button class="button primary">Search</button>
+            </div>
+          </form>
+          <section
+            id="matches"
+            class="result-section"
+            aria-label="Search results"
+            hidden
+          ></section>
+          <section
+            id="inspector"
+            class="inspector"
+            aria-label="Document and receipt review"
+          >
+            <div class="empty-inspector">
+              <span class="sheet-icon" aria-hidden="true"></span>
+              <h2>Review a source</h2>
+              <p>
+                Open a document or receipt from the inbox, or select a page
+                citation from search.
+              </p>
+            </div>
+          </section>
+          <p id="workspace-status" class="workspace-status" role="status"></p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
